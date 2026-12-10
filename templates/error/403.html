@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso denegado - Tarea 5</title>
+    <link rel="stylesheet" href="/css/buscador.css">
+    <link rel="stylesheet" href="/css/tarea5.css">
+</head>
+<body>
+<header>
+    <h1>Acceso denegado</h1>
+    <p>Tu usuario no tiene permiso para ver esta página.</p>
+</header>
+
+<main>
+    <section class="tarjeta">
+        <p>Esta sección es solo para el usuario administrador (cc5002).</p>
+        <form action="/logout" method="post" th:action="@{/logout}">
+            <button type="submit" class="btn-cancelar">Cerrar sesión e ingresar con otro usuario</button>
+        </form>
+        <p><a href="/buscador">Volver al buscador</a></p>
+    </section>
+</main>
+
+<footer>
+    <p>Sistema de Avistamientos de Aves - Tarea 5</p>
+</footer>
+</body>
+</html>

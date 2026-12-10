@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas de Registros - Tarea 5</title>
+    <link rel="stylesheet" href="/css/buscador.css">
+    <link rel="stylesheet" href="/css/tarea5.css">
+</head>
+<body>
+<header>
+    <h1>Estadísticas de Registros</h1>
+    <p>Total de fotos/videos vigentes y eliminados</p>
+</header>
+
+<nav class="menu-t5">
+    <a href="/buscador">Buscador</a>
+    <a href="/admin-registros">Administrar registros</a>
+    <a href="/mensajes-log">Mensajes log</a>
+    <a href="/estadisticas-registros">Estadísticas registros</a>
+</nav>
+
+<main>
+    <section class="tarjeta" aria-label="Gráfico de registros">
+        <div id="grafico-registros" class="grafico"></div>
+        <p class="resumen">
+            Vigentes: <strong th:text="${vigentes}">0</strong> —
+            Eliminados: <strong th:text="${eliminados}">0</strong>
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>Sistema de Avistamientos de Aves - Tarea 5</p>
+</footer>
+
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<!-- Thymeleaf reemplaza los valores con los totales que mandó el controlador -->
+<script th:inline="javascript">
+    const vigentes = /*[[${vigentes}]]*/ 0;
+    const eliminados = /*[[${eliminados}]]*/ 0;
+
+    Highcharts.chart('grafico-registros', {
+        chart: { type: 'column' },
+        title: { text: 'Registros vigentes vs eliminados' },
+        xAxis: { categories: ['Vigentes', 'Eliminados'] },
+        yAxis: { title: { text: 'Cantidad de registros' }, allowDecimals: false },
+        legend: { enabled: false },
+        series: [{
+            name: 'Registros',
+            colorByPoint: true,
+            colors: ['#2c5e3b', '#b33a3a'],
+            data: [vigentes, eliminados]
+        }]
+    });
+</script>
+</body>
+</html>

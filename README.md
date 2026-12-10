@@ -95,3 +95,4 @@ Para esta tarea migré la funcionalidad de búsqueda y evaluación de avistamien
 1. Tener MySQL corriendo con la base de datos `tarea2` y haber ejecutado el script `sql/tabla-nota.sql`.
 2. Configurar usuario y contraseña de MySQL en `src/main/resources/application.properties`.
 3. Ejecutar la clase principal `Tarea4Application.java` y abrir `http://localhost:8080/buscador` en el navegador.
+4. 
