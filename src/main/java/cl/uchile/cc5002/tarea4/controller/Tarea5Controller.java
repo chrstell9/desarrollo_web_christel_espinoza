@@ -90,4 +90,10 @@ public class Tarea5Controller {
         model.addAttribute("eliminados", registroRepository.countByEliminado(1));
         return "estadisticas_registros";
     }
+
+    // página de ingreso propia, con el estilo del sitio
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
 }

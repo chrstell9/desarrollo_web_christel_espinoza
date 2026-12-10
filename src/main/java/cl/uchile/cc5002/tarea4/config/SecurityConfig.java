@@ -31,7 +31,7 @@ public class SecurityConfig {
                         .requestMatchers("/mensajes-log", "/mensajes-log/**").hasRole("AUDITOR")
                         .anyRequest().permitAll()
                 )
-                .formLogin(Customizer.withDefaults())          // usa el /login por defecto de Spring
+                .formLogin(form -> form.loginPage("/login").permitAll())
                 .logout(logout -> logout.logoutSuccessUrl("/"));
         return http.build();
     }
