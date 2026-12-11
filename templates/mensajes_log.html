@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajes Log - Tarea 5</title>
+    <link rel="stylesheet" href="/css/buscador.css">
+    <link rel="stylesheet" href="/css/tarea5.css">
+</head>
+<body>
+<header>
+    <h1>Mensajes del Log</h1>
+    <p>Acciones registradas (de la más reciente a la más antigua)</p>
+</header>
+
+<nav class="menu-t5">
+    <a href="/buscador">Buscador</a>
+    <a href="/admin-registros">Administrar registros</a>
+    <a href="/mensajes-log">Mensajes log</a>
+    <a href="/estadisticas-registros">Estadísticas registros</a>
+    <form th:action="@{/logout}" method="post" class="form-salir">
+        <span>Usuario: <strong sec:authentication="name">usuario</strong></span>
+        <button type="submit" class="btn-cancelar">Cerrar sesión</button>
+    </form>
+</nav>
+
+<main>
+    <section class="tarjeta" aria-label="Tabla de mensajes">
+        <p th:if="${#lists.isEmpty(logs)}" class="mensaje-estado">Aún no hay mensajes en el log.</p>
+
+        <div class="contenedor-tabla" th:unless="${#lists.isEmpty(logs)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Mensaje</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="l : ${logs}">
+                    <td th:text="${l.id}">1</td>
+                    <td th:text="${#temporals.format(l.fecha, 'yyyy-MM-dd HH:mm:ss')}">fecha</td>
+                    <td th:text="${l.mensaje}">mensaje</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Sistema de Avistamientos de Aves - Tarea 5</p>
+</footer>
+</body>
+</html>

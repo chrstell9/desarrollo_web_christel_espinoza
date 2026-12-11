@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador de Registros - Tarea 5</title>
+    <link rel="stylesheet" href="/css/buscador.css">
+    <link rel="stylesheet" href="/css/tarea5.css">
+</head>
+<body>
+<header>
+    <h1>Administrador de Registros</h1>
+    <p>Fotos y videos de avistamientos (del más reciente al más antiguo)</p>
+</header>
+
+<nav class="menu-t5">
+    <a href="/buscador">Buscador</a>
+    <a href="/admin-registros">Administrar registros</a>
+    <a href="/mensajes-log">Mensajes log</a>
+    <a href="/estadisticas-registros">Estadísticas registros</a>
+    <form th:action="@{/logout}" method="post" class="form-salir">
+        <span>Usuario: <strong sec:authentication="name">usuario</strong></span>
+        <button type="submit" class="btn-cancelar">Cerrar sesión</button>
+    </form>
+</nav>
+
+<main>
+    <p th:if="${exito}" class="mensaje-exito" th:text="${exito}">ok</p>
+    <p th:if="${error}" class="mensaje-error" th:text="${error}">error</p>
+
+    <p th:if="${#lists.isEmpty(registros)}" class="tarjeta mensaje-estado">No hay registros vigentes.</p>
+
+    <section class="galeria" th:unless="${#lists.isEmpty(registros)}" aria-label="Galería de registros">
+        <article class="tarjeta registro" th:each="r : ${registros}">
+            <video th:if="${r.video}" controls th:src="${'/' + r.rutaArchivo}">
+                Tu navegador no soporta video.
+            </video>
+            <img th:unless="${r.video}" th:src="${'/' + r.rutaArchivo}"
+                 th:alt="'Registro ' + ${r.id} + ': ' + ${r.nombreArchivo}" alt="registro">
+
+            <ul class="datos-registro">
+                <li><strong>ID registro:</strong> <span th:text="${r.id}">1</span></li>
+                <li><strong>Fecha y hora:</strong>
+                    <span th:text="${#temporals.format(r.avistamiento.diaHora, 'yyyy-MM-dd HH:mm')}">fecha</span></li>
+                <li><strong>Comuna:</strong>
+                    <span th:text="${r.avistamiento.voluntario.comuna.nombre}">comuna</span></li>
+                <li><strong>Email:</strong>
+                    <span th:text="${r.avistamiento.voluntario.email}">email</span></li>
+            </ul>
+
+            <!-- botón que muestra el formulario para escribir el motivo -->
+            <button type="button" class="btn-eliminar" th:attr="data-id=${r.id}">Eliminar</button>
+
+            <form th:action="@{/admin-registros/eliminar}" method="post"
+                  class="form-motivo" th:id="'form-' + ${r.id}" hidden>
+                <input type="hidden" name="id" th:value="${r.id}">
+                <label th:for="'motivo-' + ${r.id}">Motivo de eliminación (5 a 200 caracteres):</label>
+                <textarea th:id="'motivo-' + ${r.id}" name="motivo" rows="3"
+                          minlength="5" maxlength="200" required></textarea>
+                <p class="mensaje-error" hidden></p>
+                <div class="modal-acciones">
+                    <button type="button" class="btn-cancelar btn-cancelar-motivo">Cancelar</button>
+                    <button type="submit" class="btn-evaluar">Continuar eliminación</button>
+                </div>
+            </form>
+        </article>
+    </section>
+</main>
+
+<footer>
+    <p>Sistema de Avistamientos de Aves - Tarea 5</p>
+</footer>
+
+<script src="/js/admin_registros.js"></script>
+</body>
+</html>

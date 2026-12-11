@@ -1,0 +1,99 @@
+/* Tarea 5: estilos extra. Reutiliza buscador.css y agrega solo lo nuevo. */
+
+.menu-t5 {
+    background-color: #e3eee6;
+    padding: 0.6rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.menu-t5 a {
+    color: #2c5e3b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu-t5 a:hover {
+    text-decoration: underline;
+}
+
+.form-salir {
+    margin-left: auto;
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.registro img,
+.registro video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #000000;
+}
+
+.datos-registro {
+    list-style: none;
+    margin: 0.8rem 0;
+    font-size: 0.9rem;
+    word-break: break-all;
+}
+
+.btn-eliminar {
+    background-color: #b33a3a;
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-eliminar:hover {
+    background-color: #8f2a2a;
+}
+
+.form-motivo {
+    margin-top: 0.8rem;
+}
+
+.form-motivo label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.form-motivo textarea {
+    width: 100%;
+    padding: 0.5rem;
+    font-family: inherit;
+    border: 2px solid #cccccc;
+    border-radius: 4px;
+}
+
+.mensaje-exito {
+    background-color: #dff0d8;
+    color: #2c5e3b;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.grafico {
+    width: 100%;
+    height: 400px;
+}
+
+.resumen {
+    text-align: center;
+    margin-top: 1rem;
+}
